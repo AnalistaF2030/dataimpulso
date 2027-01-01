@@ -45,7 +45,7 @@ scipy==1.17.0
 six==1.17.0
 smmap==5.0.2
 stanio==0.5.1
-streamlit==1.54.0
+streamlit>=1.69
 tenacity==9.1.4
 threadpoolctl==3.6.0
 toml==0.10.2

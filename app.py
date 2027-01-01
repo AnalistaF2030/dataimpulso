@@ -145,13 +145,36 @@ if uploaded_files:
 
     c1, c2, c3, c4 = st.columns(4)
 
-    c1.metric("💰 Total Ventas", f"${kpis.get('total_ventas',0):,.2f}")
-    c2.metric("📊 Promedio", f"${kpis.get('promedio_ventas',0):,.2f}")
-    c3.metric("🏆 Producto Líder", kpis.get("producto_top","N/A"))
+    with c1.card("Total de ventas",
+                 icon=":material/payments:",
+                 caption="Suma de ventas del archivo analizado"):
+        st.metric("Total de ventas",
+                  f"${kpis.get('total_ventas', 0):,.2f}",
+                  label_visibility="collapsed")
 
-    if kpis.get("concentracion"):
-        c4.metric("⚠ Concentración",
-                  f"{kpis['concentracion']*100:.1f}%")
+    with c2.card("Promedio",
+                 icon=":material/bar_chart:",
+                 caption="Venta promedio por registro"):
+        st.metric("Promedio",
+                  f"${kpis.get('promedio_ventas', 0):,.2f}",
+                  label_visibility="collapsed")
+
+    with c3.card("Producto líder",
+                 icon=":material/emoji_events:",
+                 caption="Producto con mayor venta acumulada"):
+        st.metric("Producto líder",
+                  kpis.get("producto_top", "N/A"),
+                  label_visibility="collapsed")
+
+    with c4.card("Concentración",
+                 icon=":material/pie_chart:",
+                 caption="Peso del producto líder en el total"):
+        if kpis.get("concentracion"):
+            valor_concentracion = f"{kpis['concentracion'] * 100:.1f}%"
+        else:
+            valor_concentracion = "Sin datos"
+        st.metric("Concentración", valor_concentracion,
+                  label_visibility="collapsed")
 
     # ==================================
     # GRAFICO PRODUCTO
